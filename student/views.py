@@ -2,6 +2,7 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
+from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
@@ -74,6 +75,18 @@ def student_login(request):
     return render(request, "student/login.html")
 
 
+def _student_profile_completion(student):
+    checks = [
+        bool(student.full_name),
+        bool(student.phone),
+        bool(student.university),
+        bool(student.degree),
+        bool(student.skills),
+        bool(student.cv),
+    ]
+    return int((sum(checks) / len(checks)) * 100)
+
+
 @student_required
 def student_dashboard(request):
     student = request.user.student_profile
@@ -88,14 +101,17 @@ def student_dashboard(request):
 
     context = {
         "student": student,
+        "profile_completion": _student_profile_completion(student),
         "total_applications": applications.count(),
         "pending_count": applications.filter(status=Application.STATUS_PENDING).count(),
         "shortlisted_count": applications.filter(
             status=Application.STATUS_SHORTLISTED
         ).count(),
         "selected_count": applications.filter(status=Application.STATUS_SELECTED).count(),
+        "rejected_count": applications.filter(status=Application.STATUS_REJECTED).count(),
         "unread_count": student.notifications.filter(is_read=False).count(),
         "unread_notifications": unread_notifications,
+        "recent_applications": applications[:5],
         "recent_internships": recent_internships,
     }
     return render(request, "student/dashboard.html", context)
@@ -103,8 +119,14 @@ def student_dashboard(request):
 
 @student_required
 def student_profile(request):
+    student = request.user.student_profile
     return render(
-        request, "student/profile.html", {"student": request.user.student_profile}
+        request,
+        "student/profile.html",
+        {
+            "student": student,
+            "profile_completion": _student_profile_completion(student),
+        },
     )
 
 
@@ -149,8 +171,15 @@ def internship_list(request):
     applied_ids = set(
         student.applications.values_list("internship_id", flat=True)
     )
+    paginator = Paginator(internships, 9)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
+
     context = {
-        "internships": internships,
+        "internships": page_obj,
+        "page_obj": page_obj,
+        "query_params": params.urlencode(),
         "companies": CompanyProfile.objects.all(),
         "applied_ids": applied_ids,
         "query": query,
@@ -222,7 +251,26 @@ def application_history(request):
     applications = request.user.student_profile.applications.select_related(
         "internship", "internship__company"
     )
-    return render(request, "student/applications.html", {"applications": applications})
+    status_filter = request.GET.get("status", "").strip()
+    if status_filter:
+        applications = applications.filter(status=status_filter)
+
+    paginator = Paginator(applications, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
+
+    return render(
+        request,
+        "student/applications.html",
+        {
+            "applications": page_obj,
+            "page_obj": page_obj,
+            "query_params": params.urlencode(),
+            "status_choices": Application.STATUS_CHOICES,
+            "selected_status": status_filter,
+        },
+    )
 
 
 @student_required

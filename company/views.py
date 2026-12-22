@@ -2,6 +2,7 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.models import User
+from django.core.paginator import Paginator
 from django.db.models import Count
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
@@ -95,10 +96,13 @@ def company_dashboard(request):
         "company": company,
         "total_vacancies": vacancies.count(),
         "active_vacancies": vacancies.filter(is_active=True).count(),
+        "closed_vacancies": vacancies.filter(is_active=False).count(),
         "total_applicants": applications.count(),
+        "pending_count": applications.filter(status=Application.STATUS_PENDING).count(),
         "shortlisted_count": applications.filter(
             status__in=[Application.STATUS_SHORTLISTED, Application.STATUS_SELECTED]
         ).count(),
+        "rejected_count": applications.filter(status=Application.STATUS_REJECTED).count(),
         "recent_vacancies": vacancies[:5],
         "recent_applications": applications[:5],
     }
@@ -134,7 +138,13 @@ def vacancy_list(request):
     vacancies = company.internships.annotate(app_count=Count("applications")).order_by(
         "-created_at"
     )
-    return render(request, "company/vacancy_list.html", {"vacancies": vacancies})
+    paginator = Paginator(vacancies, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    return render(
+        request,
+        "company/vacancy_list.html",
+        {"vacancies": page_obj, "page_obj": page_obj},
+    )
 
 
 @company_required
@@ -230,8 +240,15 @@ def candidate_list(request):
     if status_filter:
         applications = applications.filter(status=status_filter)
 
+    paginator = Paginator(applications, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
+
     context = {
-        "applications": applications,
+        "applications": page_obj,
+        "page_obj": page_obj,
+        "query_params": params.urlencode(),
         "vacancies": company.internships.all(),
         "status_choices": Application.STATUS_CHOICES,
         "selected_vacancy": vacancy_id,

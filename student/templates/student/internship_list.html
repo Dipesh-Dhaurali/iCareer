@@ -1,14 +1,15 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}Internship Opportunities – iCareer{% endblock %}
+{% block topbar_title %}Internship Opportunities{% endblock %}
 
 {% block content %}
 <div class="mb-4">
-    <h2 class="fw-bold mb-0">Available Internships</h2>
-    <p class="text-muted mb-0">Search by title, skill, or filter by company</p>
+    <h2 class="fw-bold mb-1">Available Internships</h2>
+    <p class="text-muted mb-0">Search by title, required skills, or filter by partner company</p>
 </div>
 
-<form method="get" class="card card-icareer p-3 mb-4">
+<form method="get" class="card-icareer p-3 mb-4">
     <div class="row g-3 align-items-end">
         <div class="col-md-5">
             <label class="form-label small fw-semibold">Search</label>
@@ -25,7 +26,7 @@
         </div>
         <div class="col-md-3 d-flex gap-2">
             <button type="submit" class="btn btn-icareer flex-grow-1">Search</button>
-            <a href="{% url 'student:internship_list' %}" class="btn btn-outline-secondary">Reset</a>
+            <a href="{% url 'student:internship_list' %}" class="btn btn-light border">Reset</a>
         </div>
     </div>
 </form>
@@ -34,40 +35,45 @@
     <div class="row g-4">
         {% for item in internships %}
             <div class="col-md-6 col-lg-4">
-                <div class="card card-icareer h-100 p-4 d-flex flex-column">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        {% if item.company.logo %}
-                            <img src="{{ item.company.logo.url }}" alt="{{ item.company.company_name }}" class="logo-md">
-                        {% else %}
-                            <div class="logo-md d-flex align-items-center justify-content-center bg-light text-primary fw-bold fs-4">
-                                {{ item.company.company_name|first|upper }}
+                <div class="card-icareer card-icareer-hover h-100 p-4 d-flex flex-column">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            {% if item.company.logo %}
+                                <img src="{{ item.company.logo.url }}" alt="{{ item.company.company_name }}" class="logo-md">
+                            {% else %}
+                                <div class="logo-md d-flex align-items-center justify-content-center bg-light text-primary fw-bold fs-4">
+                                    {{ item.company.company_name|first|upper }}
+                                </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="fw-bold mb-0">{{ item.title }}</h6>
+                                <div class="small text-muted">{{ item.company.company_name }}</div>
                             </div>
-                        {% endif %}
-                        <div>
-                            <h5 class="fw-bold mb-0">{{ item.title }}</h5>
-                            <div class="small text-muted">{{ item.company.company_name }}</div>
                         </div>
+                        {% if item.pk in applied_ids %}
+                            <span class="badge bg-success-subtle text-success">Applied</span>
+                        {% endif %}
                     </div>
-                    <p class="text-muted small flex-grow-1">{{ item.description|truncatewords:20 }}</p>
-                    <div class="mb-2">
-                        <span class="badge badge-skill">{{ item.required_skills }}</span>
+                    <p class="text-muted small flex-grow-1">{{ item.description|truncatewords:18 }}</p>
+                    <div class="mb-3">
+                        <span class="badge badge-skill px-2 py-1">{{ item.required_skills|truncatechars:36 }}</span>
                     </div>
-                    <div class="small text-muted mb-3">
-                        <div><i class="bi bi-clock me-1"></i>{{ item.duration }} &middot; {{ item.positions }} position{{ item.positions|pluralize }}</div>
-                        <div><i class="bi bi-calendar-event me-1"></i>Deadline: {{ item.deadline }}</div>
+                    <div class="small text-muted mb-3 d-flex justify-content-between">
+                        <span><i class="bi bi-clock me-1"></i>{{ item.duration }}</span>
+                        <span><i class="bi bi-calendar-event me-1"></i>{{ item.deadline }}</span>
                     </div>
-                    <div class="d-flex gap-2">
-                        <a href="{% url 'student:internship_detail' item.pk %}" class="btn btn-icareer btn-sm flex-grow-1">
-                            {% if item.pk in applied_ids %}View Details (Applied){% else %}View &amp; Apply{% endif %}
-                        </a>
-                    </div>
+                    <a href="{% url 'student:internship_detail' item.pk %}" class="btn btn-icareer btn-sm w-100">
+                        {% if item.pk in applied_ids %}View Details{% else %}View &amp; Apply{% endif %}
+                    </a>
                 </div>
             </div>
         {% endfor %}
     </div>
+    {% include "includes/pagination.html" %}
 {% else %}
-    <div class="card card-icareer p-4 text-center text-muted">
-        No matching active internships found.
+    <div class="card-icareer p-5 text-center text-muted">
+        <i class="bi bi-search fs-1 d-block mb-2 text-primary"></i>
+        No matching active internships found. Try clearing your filters.
     </div>
 {% endif %}
 {% endblock %}

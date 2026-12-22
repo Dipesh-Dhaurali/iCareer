@@ -1,6 +1,7 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}Company Profile – iCareer{% endblock %}
+{% block topbar_title %}Company Profile{% endblock %}
 
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -10,7 +11,7 @@
     </a>
 </div>
 
-<div class="card card-icareer p-4">
+<div class="card-icareer p-4 p-md-5">
     <div class="d-flex flex-column flex-md-row align-items-md-center gap-4 mb-4">
         {% if company.logo %}
             <img src="{{ company.logo.url }}" alt="{{ company.company_name }}" class="avatar-lg rounded-3">
@@ -21,18 +22,18 @@
         {% endif %}
         <div>
             <h3 class="fw-bold mb-1">{{ company.company_name }}</h3>
-            <div class="text-muted"><i class="bi bi-envelope me-1"></i>{{ company.email }}</div>
-            <div class="text-muted"><i class="bi bi-telephone me-1"></i>{{ company.phone }}</div>
+            <div class="text-muted small"><i class="bi bi-envelope me-1"></i>{{ company.email }}</div>
+            <div class="text-muted small"><i class="bi bi-telephone me-1"></i>{{ company.phone }}</div>
         </div>
     </div>
 
     <div class="row g-3">
         <div class="col-md-6">
-            <h6 class="fw-bold text-muted">Address</h6>
+            <h6 class="fw-bold text-muted small text-uppercase">Address</h6>
             <p>{{ company.address|default:"Not provided" }}</p>
         </div>
         <div class="col-md-12">
-            <h6 class="fw-bold text-muted">About Company</h6>
+            <h6 class="fw-bold text-muted small text-uppercase">About Company</h6>
             <p class="mb-0">{{ company.description|default:"No company description added yet."|linebreaksbr }}</p>
         </div>
     </div>

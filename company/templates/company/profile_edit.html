@@ -1,26 +1,28 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}Edit Company Profile – iCareer{% endblock %}
+{% block topbar_title %}Edit Company Profile{% endblock %}
 
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-8">
-        <div class="card card-icareer p-4">
-            <h3 class="fw-bold mb-3">Edit Company Profile</h3>
+        <div class="card-icareer p-4 p-md-5">
+            <h3 class="fw-bold mb-1">Edit Company Profile</h3>
+            <p class="text-muted small mb-4">Keep your company details and logo up to date for applicants.</p>
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        <label class="form-label small fw-semibold">{{ field.label }}</label>
                         {{ field }}
                         {% if field.errors %}
                             <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
                         {% endif %}
                     </div>
                 {% endfor %}
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 mt-4">
                     <button type="submit" class="btn btn-icareer">Save Changes</button>
-                    <a href="{% url 'company:profile' %}" class="btn btn-outline-secondary">Cancel</a>
+                    <a href="{% url 'company:profile' %}" class="btn btn-light border">Cancel</a>
                 </div>
             </form>
         </div>

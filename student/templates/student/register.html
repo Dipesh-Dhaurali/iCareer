@@ -4,28 +4,28 @@
 
 {% block content %}
 <div class="row justify-content-center py-3">
-    <div class="col-md-6">
-        <div class="card card-icareer p-4">
+    <div class="col-md-7 col-lg-5">
+        <div class="card-icareer p-4 p-md-5">
             <div class="text-center mb-4">
-                <span class="badge bg-primary-subtle text-primary mb-2">Student Portal</span>
+                <div class="brand-mark mb-3"><i class="bi bi-mortarboard-fill"></i></div>
                 <h3 class="fw-bold mb-1">Create Student Account</h3>
-                <p class="text-muted small">Build your profile, upload your CV, and apply for internships</p>
+                <p class="text-muted small mb-0">Build your profile, upload your PDF CV, and apply</p>
             </div>
             <form method="post">
                 {% csrf_token %}
                 {% for field in form %}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        <label class="form-label small fw-semibold">{{ field.label }}</label>
                         {{ field }}
                         {% if field.errors %}
                             <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
                         {% endif %}
                     </div>
                 {% endfor %}
-                <button type="submit" class="btn btn-icareer w-100 py-2">Register Student</button>
+                <button type="submit" class="btn btn-icareer w-100 py-2 mt-2">Create Student Account</button>
             </form>
-            <div class="text-center mt-3 small">
-                Already have an account? <a href="{% url 'student:login' %}">Student Login</a>
+            <div class="text-center mt-4 small text-muted">
+                Already have an account? <a href="{% url 'student:login' %}" class="fw-semibold text-decoration-none">Sign in</a>
             </div>
         </div>
     </div>

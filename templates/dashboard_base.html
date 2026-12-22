@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block body_layout %}
+<div class="app-shell">
+    {% if user.is_authenticated and user.student_profile %}
+        {% include "includes/sidebar_student.html" %}
+    {% elif user.is_authenticated and user.company_profile %}
+        {% include "includes/sidebar_company.html" %}
+    {% endif %}
+
+    <div class="app-main" id="appMain">
+        <header class="app-topbar d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-light btn-sm border" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <span class="fw-semibold text-muted small d-none d-sm-inline">
+                    {% block topbar_title %}Workspace{% endblock %}
+                </span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                {% if user.is_authenticated and user.student_profile %}
+                    <a href="{% url 'student:notifications' %}" class="btn btn-light btn-sm border position-relative" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        {% if user.student_profile.unread_notifications_count %}
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{ user.student_profile.unread_notifications_count }}
+                            </span>
+                        {% endif %}
+                    </a>
+                {% endif %}
+                <a href="{% url 'landing' %}" class="btn btn-light btn-sm border d-none d-md-inline-flex align-items-center gap-1">
+                    <i class="bi bi-globe2"></i> Public Site
+                </a>
+                <form method="post" action="{% url 'logout' %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-box-arrow-right me-1"></i>Logout
+                    </button>
+                </form>
+            </div>
+        </header>
+
+        <main class="p-3 p-md-4 flex-grow-1">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% include "includes/footer.html" %}
+    </div>
+</div>
+{% endblock %}

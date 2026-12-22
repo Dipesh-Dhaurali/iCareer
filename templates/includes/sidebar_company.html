@@ -1,0 +1,46 @@
+<aside class="app-sidebar" id="appSidebar">
+    <div class="p-3 border-bottom d-flex align-items-center gap-2">
+        <span class="brand-mark"><i class="bi bi-building-check"></i></span>
+        <div class="sidebar-text">
+            <div class="fw-bold font-heading text-dark lh-1">iCareer</div>
+            <small class="text-muted">Recruiter Portal</small>
+        </div>
+    </div>
+
+    <nav class="py-3 flex-grow-1 overflow-auto">
+        <a href="{% url 'company:dashboard' %}" class="nav-link-saas {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill fs-5"></i>
+            <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a href="{% url 'company:vacancy_list' %}" class="nav-link-saas {% if request.resolver_match.url_name == 'vacancy_list' or request.resolver_match.url_name == 'vacancy_detail' or request.resolver_match.url_name == 'vacancy_edit' %}active{% endif %}">
+            <i class="bi bi-briefcase fs-5"></i>
+            <span class="sidebar-text">Vacancies</span>
+        </a>
+        <a href="{% url 'company:vacancy_create' %}" class="nav-link-saas {% if request.resolver_match.url_name == 'vacancy_create' %}active{% endif %}">
+            <i class="bi bi-plus-circle fs-5"></i>
+            <span class="sidebar-text">Post New Vacancy</span>
+        </a>
+        <a href="{% url 'company:candidate_list' %}" class="nav-link-saas {% if 'candidate' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-people fs-5"></i>
+            <span class="sidebar-text">Candidates</span>
+        </a>
+        <a href="{% url 'company:profile' %}" class="nav-link-saas {% if 'profile' in request.resolver_match.url_name %}active{% endif %}">
+            <i class="bi bi-building fs-5"></i>
+            <span class="sidebar-text">Company Profile</span>
+        </a>
+    </nav>
+
+    <div class="p-3 border-top d-flex align-items-center gap-2">
+        {% if user.company_profile.logo %}
+            <img src="{{ user.company_profile.logo.url }}" alt="{{ user.company_profile.company_name }}" class="avatar-sm">
+        {% else %}
+            <div class="avatar-sm d-flex align-items-center justify-content-center bg-primary-subtle text-primary fw-bold">
+                {{ user.company_profile.company_name|first|upper }}
+            </div>
+        {% endif %}
+        <div class="sidebar-user-meta overflow-hidden">
+            <div class="fw-semibold small text-truncate">{{ user.company_profile.company_name }}</div>
+            <div class="text-muted small text-truncate">{{ user.company_profile.email }}</div>
+        </div>
+    </div>
+</aside>

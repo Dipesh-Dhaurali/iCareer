@@ -4,12 +4,12 @@
 
 {% block content %}
 <div class="mb-3">
-    <a href="{% url 'landing' %}#opportunities" class="btn btn-sm btn-outline-secondary">
+    <a href="{% url 'landing' %}#opportunities" class="btn btn-light btn-sm border">
         <i class="bi bi-arrow-left me-1"></i>Back to Opportunities
     </a>
 </div>
 
-<div class="card card-icareer p-4">
+<div class="card-icareer p-4 p-md-5">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div class="d-flex align-items-center gap-3">
             {% if internship.company.logo %}
@@ -36,9 +36,9 @@
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Duration:</strong> {{ internship.duration }}</div></div>
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Positions:</strong> {{ internship.positions }}</div></div>
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Deadline:</strong> {{ internship.deadline }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Duration:</strong> {{ internship.duration }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Positions:</strong> {{ internship.positions }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Deadline:</strong> {{ internship.deadline }}</div></div>
     </div>
 
     <h5 class="fw-bold">Description</h5>

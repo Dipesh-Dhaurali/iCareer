@@ -1,20 +1,39 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}My Applications – iCareer{% endblock %}
+{% block topbar_title %}My Applications{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
     <div>
-        <h2 class="fw-bold mb-0">Application History</h2>
+        <h2 class="fw-bold mb-1">Application History</h2>
         <p class="text-muted mb-0">Track all internships you have applied for</p>
     </div>
     <a href="{% url 'student:internship_list' %}" class="btn btn-icareer btn-sm">Browse More</a>
 </div>
 
-<div class="card card-icareer p-3">
+<form method="get" class="card-icareer p-3 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Filter by Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                {% for val, label in status_choices %}
+                    <option value="{{ val }}" {% if selected_status == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-icareer">Filter</button>
+            <a href="{% url 'student:applications' %}" class="btn btn-light border">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="card-icareer overflow-hidden">
     {% if applications %}
         <div class="table-responsive">
-            <table class="table align-middle mb-0">
+            <table class="table table-saas mb-0">
                 <thead>
                     <tr>
                         <th>Company</th>
@@ -32,11 +51,7 @@
                             <td>{{ app.internship.title }}</td>
                             <td class="small text-muted">{{ app.cover_note|default:"—"|truncatewords:10 }}</td>
                             <td class="small text-muted">{{ app.applied_at|date:"M d, Y" }}</td>
-                            <td>
-                                <span class="badge {% if app.status == 'Selected' %}bg-success{% elif app.status == 'Shortlisted' %}bg-primary{% elif app.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
-                                    {{ app.status }}
-                                </span>
-                            </td>
+                            <td>{% include "includes/status_badge.html" with status=app.status %}</td>
                             <td class="text-end">
                                 <a href="{% url 'student:internship_detail' app.internship.pk %}" class="btn btn-sm btn-outline-icareer">View</a>
                             </td>
@@ -45,8 +60,14 @@
                 </tbody>
             </table>
         </div>
+        <div class="p-3">
+            {% include "includes/pagination.html" %}
+        </div>
     {% else %}
-        <p class="text-center text-muted py-4 mb-0">You haven't applied for any internships yet.</p>
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-file-earmark-text fs-1 d-block mb-2 text-primary"></i>
+            You haven't applied for any internships yet.
+        </div>
     {% endif %}
 </div>
 {% endblock %}

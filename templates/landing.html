@@ -1,91 +1,217 @@
 {% extends "base.html" %}
 
-{% block title %}iCareer – Student Internship Management System{% endblock %}
+{% block title %}iCareer – Enterprise Career &amp; Internship Management Platform{% endblock %}
 
 {% block content %}
-<section class="hero-section mb-5">
+<!-- 1. Hero Section -->
+<section class="hero-saas mb-5">
     <div class="row align-items-center g-4">
         <div class="col-lg-7">
-            <span class="badge bg-light text-primary mb-3 px-3 py-2">Internship Portal</span>
-            <h1 class="display-5 fw-bold mb-3">Launch Your Career with the Right Internship</h1>
-            <p class="lead opacity-90 mb-4">
-                iCareer connects ambitious students with verified companies offering hands-on internship opportunities, streamlined CV applications, and real-time status updates.
+            <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-25 px-3 py-2 mb-3">
+                <i class="bi bi-stars me-1"></i> Modern Internship &amp; Talent Platform
+            </span>
+            <h1 class="display-5 fw-bold mb-3">Connect Top Student Talent with Forward-Thinking Companies</h1>
+            <p class="lead opacity-75 mb-4">
+                iCareer streamlines internship discovery, verified PDF resume submissions, candidate screening, and real-time hiring decisions in one unified SaaS workspace.
             </p>
-            <div class="d-flex flex-wrap gap-2">
+            <div class="d-flex flex-wrap gap-3">
                 <a href="{% url 'student:register' %}" class="btn btn-light text-primary fw-semibold px-4 py-2">
-                    <i class="bi bi-mortarboard me-1"></i> Student Registration
+                    <i class="bi bi-mortarboard me-1"></i> Register as Student
                 </a>
                 <a href="{% url 'company:register' %}" class="btn btn-outline-light fw-semibold px-4 py-2">
-                    <i class="bi bi-building me-1"></i> Company Registration
+                    <i class="bi bi-building me-1"></i> Register as Company
                 </a>
             </div>
         </div>
         <div class="col-lg-5">
-            <div class="row g-3 text-dark">
-                <div class="col-6">
-                    <div class="card card-icareer p-3 text-center">
-                        <div class="fs-2 fw-bold text-primary">{{ total_internships }}</div>
-                        <div class="small text-muted">Active Internships</div>
-                    </div>
+            <div class="card border-0 rounded-4 p-4 bg-white text-dark shadow-lg">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold font-heading text-dark">Live Platform Snapshot</span>
+                    <span class="badge bg-success-subtle text-success">Operational</span>
                 </div>
-                <div class="col-6">
-                    <div class="card card-icareer p-3 text-center">
-                        <div class="fs-2 fw-bold" style="color: var(--accent-purple);">{{ total_companies }}</div>
-                        <div class="small text-muted">Partner Companies</div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <div class="small text-muted">Active Openings</div>
+                            <div class="fs-2 fw-bold text-primary tabular-nums">{{ total_internships }}</div>
+                        </div>
                     </div>
-                </div>
-                <div class="col-12">
-                    <div class="card card-icareer p-3 text-center">
-                        <div class="small fw-semibold text-primary mb-1">Already have an account?</div>
-                        <div class="d-flex justify-content-center gap-2">
-                            <a href="{% url 'student:login' %}" class="btn btn-sm btn-outline-icareer">Student Login</a>
-                            <a href="{% url 'company:login' %}" class="btn btn-sm btn-icareer">Company Login</a>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light">
+                            <div class="small text-muted">Partner Companies</div>
+                            <div class="fs-2 fw-bold tabular-nums" style="color: var(--brand-purple);">{{ total_companies }}</div>
                         </div>
                     </div>
                 </div>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'student:login' %}" class="btn btn-outline-icareer btn-sm">Student Portal Login</a>
+                    <a href="{% url 'company:login' %}" class="btn btn-icareer btn-sm">Company Recruiter Login</a>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<section id="about" class="mb-5">
-    <div class="text-center mb-4">
-        <h2 class="fw-bold">About iCareer</h2>
-        <p class="text-muted">Built to make internship discovery and hiring simple, transparent, and fast.</p>
+<!-- 2. Platform Overview -->
+<section id="about" class="py-4 mb-5">
+    <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+        <span class="section-label">Platform Overview</span>
+        <h2 class="fw-bold mb-2">Built for Universities, Students &amp; Hiring Teams</h2>
+        <p class="text-muted mb-0">Replace scattered emails and spreadsheets with a structured, transparent internship pipeline.</p>
     </div>
     <div class="row g-4">
         <div class="col-md-4">
-            <div class="card card-icareer h-100 p-4">
-                <div class="fs-3 text-primary mb-2"><i class="bi bi-file-earmark-pdf"></i></div>
-                <h5 class="fw-bold">Easy Student Profiles &amp; CV</h5>
-                <p class="text-muted mb-0">Create your academic profile, showcase skills, upload your PDF resume, and apply in one click.</p>
+            <div class="card-icareer card-icareer-hover p-4 h-100">
+                <div class="stat-icon bg-primary-subtle text-primary mb-3"><i class="bi bi-layers"></i></div>
+                <h5 class="fw-bold">Centralized Vacancies</h5>
+                <p class="text-muted small mb-0">Companies publish structured internship roles with clear skill requirements, durations, and deadlines.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-icareer h-100 p-4">
-                <div class="fs-3 mb-2" style="color: var(--accent-purple);"><i class="bi bi-bell"></i></div>
-                <h5 class="fw-bold">Real-Time Status Tracking</h5>
-                <p class="text-muted mb-0">Track whether your application is Pending, Shortlisted, Selected, or Rejected with instant dashboard notifications.</p>
+            <div class="card-icareer card-icareer-hover p-4 h-100">
+                <div class="stat-icon mb-3" style="background: #f3e8ff; color: var(--brand-purple);"><i class="bi bi-shield-check"></i></div>
+                <h5 class="fw-bold">Verified PDF Resumes</h5>
+                <p class="text-muted small mb-0">Strict backend PDF validation ensures recruiters receive clean, readable, malware-safe candidate CVs.</p>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card card-icareer h-100 p-4">
-                <div class="fs-3 text-primary mb-2"><i class="bi bi-people"></i></div>
-                <h5 class="fw-bold">Smart Hiring for Companies</h5>
-                <p class="text-muted mb-0">Post vacancies, filter applicants by role or status, review profiles, and download candidate CVs securely.</p>
+            <div class="card-icareer card-icareer-hover p-4 h-100">
+                <div class="stat-icon bg-success-subtle text-success mb-3"><i class="bi bi-bell"></i></div>
+                <h5 class="fw-bold">Instant Status Updates</h5>
+                <p class="text-muted small mb-0">Every shortlist, selection, or rejection automatically notifies the student in real time.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="opportunities" class="mb-5">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<!-- 3. Features & Benefits -->
+<section id="features" class="py-4 mb-5">
+    <div class="text-center mx-auto mb-4" style="max-width: 680px;">
+        <span class="section-label">Key Capabilities</span>
+        <h2 class="fw-bold mb-2">Everything Needed to Run Internship Hiring</h2>
+    </div>
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-search text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Smart Search &amp; Filters</h6>
+                    <p class="text-muted small mb-0">Filter opportunities by title, required skills, or hiring company.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-lock text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Role-Based Access</h6>
+                    <p class="text-muted small mb-0">Strict isolation between Student, Company, and Admin workspaces.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-check2-circle text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Duplicate Prevention</h6>
+                    <p class="text-muted small mb-0">Database-level constraints prevent duplicate applications per role.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-funnel text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Candidate Pipeline</h6>
+                    <p class="text-muted small mb-0">Recruiters filter applicants by vacancy and hiring status effortlessly.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-file-earmark-pdf text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Secure CV Downloads</h6>
+                    <p class="text-muted small mb-0">Ownership-checked CV serving protects student privacy.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+            <div class="card-icareer p-3 h-100 d-flex flex-row gap-3 align-items-start">
+                <i class="bi bi-speedometer2 text-primary fs-4"></i>
+                <div>
+                    <h6 class="fw-bold mb-1">Executive Dashboards</h6>
+                    <p class="text-muted small mb-0">Actionable metrics and charts for both students and recruiters.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. How iCareer Works -->
+<section class="py-4 mb-5">
+    <div class="card-icareer p-4 p-md-5">
+        <div class="text-center mb-4">
+            <span class="section-label">Workflow</span>
+            <h2 class="fw-bold mb-0">How iCareer Works</h2>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="mx-auto mb-3 rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center" style="width:44px;height:44px;">1</div>
+                <h6 class="fw-bold">Create Your Account</h6>
+                <p class="text-muted small mb-0">Register as a Student with your academic profile &amp; CV, or as a Company.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="mx-auto mb-3 rounded-circle text-white fw-bold d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:var(--brand-purple);">2</div>
+                <h6 class="fw-bold">Post or Apply</h6>
+                <p class="text-muted small mb-0">Companies publish active vacancies; students apply with a tailored cover note.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="mx-auto mb-3 rounded-circle bg-success text-white fw-bold d-flex align-items-center justify-content-center" style="width:44px;height:44px;">3</div>
+                <h6 class="fw-bold">Review &amp; Hire</h6>
+                <p class="text-muted small mb-0">Recruiters update statuses and students receive instant notifications.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Student vs Company Benefits -->
+<section class="py-4 mb-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card-icareer p-4 h-100 border-top border-4 border-primary">
+                <h4 class="fw-bold mb-3"><i class="bi bi-mortarboard text-primary me-2"></i>For Students</h4>
+                <ul class="list-unstyled text-muted small d-grid gap-2 mb-4">
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Build a complete academic &amp; skills profile</li>
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Upload a verified PDF CV once and apply anywhere</li>
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Track Pending, Shortlisted, Selected &amp; Rejected statuses</li>
+                </ul>
+                <a href="{% url 'student:register' %}" class="btn btn-outline-icareer btn-sm">Join as Student</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-icareer p-4 h-100 border-top border-4" style="border-top-color: var(--brand-purple) !important;">
+                <h4 class="fw-bold mb-3"><i class="bi bi-building me-2" style="color: var(--brand-purple);"></i>For Companies</h4>
+                <ul class="list-unstyled text-muted small d-grid gap-2 mb-4">
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Publish, edit, activate, or pause vacancies anytime</li>
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Filter applicants by role and application status</li>
+                    <li><i class="bi bi-check-lg text-success me-2"></i>Download candidate CVs and notify applicants in one click</li>
+                </ul>
+                <a href="{% url 'company:register' %}" class="btn btn-icareer btn-sm">Join as Company</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Featured Internship Opportunities -->
+<section id="opportunities" class="py-4 mb-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
         <div>
-            <h2 class="fw-bold mb-0">Available Internship Opportunities</h2>
-            <p class="text-muted mb-0">Recently posted active openings from partner companies</p>
+            <span class="section-label">Open Roles</span>
+            <h2 class="fw-bold mb-0">Featured Internship Opportunities</h2>
         </div>
         {% if user.is_authenticated and user.student_profile %}
-            <a href="{% url 'student:internship_list' %}" class="btn btn-outline-icareer btn-sm">Browse All</a>
+            <a href="{% url 'student:internship_list' %}" class="btn btn-outline-icareer btn-sm">Browse All Openings</a>
         {% endif %}
     </div>
 
@@ -93,7 +219,7 @@
         <div class="row g-4">
             {% for item in internships %}
                 <div class="col-md-6 col-lg-4">
-                    <div class="card card-icareer h-100 p-4 d-flex flex-column">
+                    <div class="card-icareer card-icareer-hover h-100 p-4 d-flex flex-column">
                         <div class="d-flex align-items-center gap-3 mb-3">
                             {% if item.company.logo %}
                                 <img src="{{ item.company.logo.url }}" alt="{{ item.company.company_name }}" class="logo-md">
@@ -107,11 +233,13 @@
                                 <div class="small text-muted">{{ item.company.company_name }}</div>
                             </div>
                         </div>
-                        <p class="text-muted small flex-grow-1">{{ item.description|truncatewords:20 }}</p>
-                        <div class="small text-muted mb-3">
-                            <div><i class="bi bi-clock me-1"></i>Duration: {{ item.duration }}</div>
-                            <div><i class="bi bi-people me-1"></i>Positions: {{ item.positions }}</div>
-                            <div><i class="bi bi-calendar-event me-1"></i>Deadline: {{ item.deadline }}</div>
+                        <p class="text-muted small flex-grow-1">{{ item.description|truncatewords:18 }}</p>
+                        <div class="mb-3">
+                            <span class="badge badge-skill px-2 py-1">{{ item.required_skills|truncatechars:38 }}</span>
+                        </div>
+                        <div class="small text-muted mb-3 d-flex justify-content-between">
+                            <span><i class="bi bi-clock me-1"></i>{{ item.duration }}</span>
+                            <span><i class="bi bi-calendar-event me-1"></i>{{ item.deadline }}</span>
                         </div>
                         <a href="{% url 'public_internship_detail' item.pk %}" class="btn btn-icareer btn-sm w-100">View Details</a>
                     </div>
@@ -119,24 +247,36 @@
             {% endfor %}
         </div>
     {% else %}
-        <div class="card card-icareer p-4 text-center text-muted">
-            No active internships are posted right now. Check back soon or register as a company to post one!
+        <div class="card-icareer p-5 text-center text-muted">
+            <i class="bi bi-briefcase fs-1 d-block mb-2 text-primary"></i>
+            No active internships are posted right now. Register as a company to post the first opening!
         </div>
     {% endif %}
 </section>
 
-<section id="contact" class="card card-icareer p-4">
-    <div class="row align-items-center g-3">
-        <div class="col-md-8">
-            <h4 class="fw-bold mb-1">Contact Information</h4>
-            <p class="text-muted mb-0">
-                Have questions about student accounts, company verification, or technical support? Reach out to our coordination team.
-            </p>
+<!-- 7. Testimonials & Final CTA -->
+<section class="py-4 mb-4">
+    <div class="row g-4 mb-5">
+        <div class="col-md-6">
+            <div class="card-icareer p-4 h-100">
+                <p class="fst-italic text-muted mb-3">"iCareer cut our campus internship shortlisting time in half. Having verified PDF CVs and status filters in one place is a huge win."</p>
+                <div class="fw-bold small">HR Lead &mdash; TechSpark Solutions</div>
+            </div>
         </div>
-        <div class="col-md-4 text-md-end small">
-            <div><i class="bi bi-envelope text-primary me-1"></i> support@icareer.local</div>
-            <div><i class="bi bi-telephone text-primary me-1"></i> +1 (555) 234-5678</div>
-            <div><i class="bi bi-geo-alt text-primary me-1"></i> University Career &amp; Placement Center</div>
+        <div class="col-md-6">
+            <div class="card-icareer p-4 h-100">
+                <p class="fst-italic text-muted mb-3">"I loved seeing my application move from Pending to Shortlisted with instant notifications instead of waiting weeks for an email."</p>
+                <div class="fw-bold small">Final-Year CS Student &mdash; State Institute of Technology</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-saas text-center p-4 p-md-5">
+        <h2 class="fw-bold mb-2">Ready to Modernize Internship Hiring?</h2>
+        <p class="opacity-75 mb-4">Create your free Student or Company account in under a minute.</p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a href="{% url 'student:register' %}" class="btn btn-light text-primary fw-semibold px-4">Get Started as Student</a>
+            <a href="{% url 'company:register' %}" class="btn btn-outline-light fw-semibold px-4">Hire Interns Now</a>
         </div>
     </div>
 </section>

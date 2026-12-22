@@ -1,17 +1,18 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}{{ internship.title }} – iCareer{% endblock %}
+{% block topbar_title %}Internship Details{% endblock %}
 
 {% block content %}
 <div class="mb-3">
-    <a href="{% url 'student:internship_list' %}" class="btn btn-sm btn-outline-secondary">
+    <a href="{% url 'student:internship_list' %}" class="btn btn-light btn-sm border">
         <i class="bi bi-arrow-left me-1"></i> Back to Internships
     </a>
 </div>
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="card card-icareer p-4">
+        <div class="card-icareer p-4">
             <div class="d-flex align-items-center gap-3 mb-4">
                 {% if internship.company.logo %}
                     <img src="{{ internship.company.logo.url }}" alt="{{ internship.company.company_name }}" class="logo-md">
@@ -27,9 +28,9 @@
             </div>
 
             <div class="row g-3 mb-4">
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Duration:</strong> {{ internship.duration }}</div></div>
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Positions:</strong> {{ internship.positions }}</div></div>
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Deadline:</strong> {{ internship.deadline }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Duration:</strong> {{ internship.duration }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Positions:</strong> {{ internship.positions }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Deadline:</strong> {{ internship.deadline }}</div></div>
             </div>
 
             <h5 class="fw-bold">Description</h5>
@@ -53,12 +54,12 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="card card-icareer p-4">
+        <div class="card-icareer p-4 sticky-top" style="top: 80px;">
             <h5 class="fw-bold mb-3">Application</h5>
             {% if existing_application %}
                 <div class="alert alert-info mb-3">
                     <div>Applied on <strong>{{ existing_application.applied_at|date:"M d, Y" }}</strong></div>
-                    <div class="mt-1">Status: <strong>{{ existing_application.status }}</strong></div>
+                    <div class="mt-2">Status: {% include "includes/status_badge.html" with status=existing_application.status %}</div>
                     {% if existing_application.cover_note %}
                         <hr class="my-2">
                         <div class="small"><strong>Your Cover Note:</strong><br>{{ existing_application.cover_note|linebreaksbr }}</div>
@@ -91,7 +92,7 @@
                       data-confirm-icon="question">
                     {% csrf_token %}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">Cover Note</label>
+                        <label class="form-label small fw-semibold">Cover Note</label>
                         {{ form.cover_note }}
                     </div>
                     <button type="submit" class="btn btn-icareer w-100">Apply Now</button>

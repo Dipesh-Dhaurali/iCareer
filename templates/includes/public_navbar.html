@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg navbar-saas sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'landing' %}">
+            <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+            <span class="font-heading text-dark">iCareer</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="publicNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+                <li class="nav-item"><a class="nav-link fw-medium" href="{% url 'landing' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="{% url 'landing' %}#about">About</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="{% url 'landing' %}#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link fw-medium" href="{% url 'landing' %}#opportunities">Opportunities</a></li>
+            </ul>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                {% if user.is_authenticated and user.student_profile %}
+                    <a href="{% url 'student:dashboard' %}" class="btn btn-icareer btn-sm">Student Dashboard</a>
+                {% elif user.is_authenticated and user.company_profile %}
+                    <a href="{% url 'company:dashboard' %}" class="btn btn-icareer btn-sm">Company Dashboard</a>
+                {% else %}
+                    <a href="{% url 'student:login' %}" class="btn btn-light btn-sm border fw-semibold">Student Login</a>
+                    <a href="{% url 'company:login' %}" class="btn btn-light btn-sm border fw-semibold">Company Login</a>
+                    <a href="{% url 'student:register' %}" class="btn btn-outline-icareer btn-sm">Register as Student</a>
+                    <a href="{% url 'company:register' %}" class="btn btn-icareer btn-sm">Register as Company</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

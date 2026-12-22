@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error (500) – iCareer{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-danger mb-2">500</div>
+    <h2 class="fw-bold mb-2">Something Went Wrong</h2>
+    <p class="text-muted mb-4">An unexpected error occurred. Please try again in a moment.</p>
+    <a href="{% url 'landing' %}" class="btn btn-icareer">Back to Home</a>
+</div>
+{% endblock %}

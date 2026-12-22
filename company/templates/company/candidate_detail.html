@@ -1,17 +1,18 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}{{ application.student.full_name }} – Candidate Review{% endblock %}
+{% block topbar_title %}Candidate Review{% endblock %}
 
 {% block content %}
 <div class="mb-3">
-    <a href="{% url 'company:candidate_list' %}" class="btn btn-sm btn-outline-secondary">
+    <a href="{% url 'company:candidate_list' %}" class="btn btn-light btn-sm border">
         <i class="bi bi-arrow-left me-1"></i> Back to Candidates
     </a>
 </div>
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="card card-icareer p-4">
+        <div class="card-icareer p-4 p-md-5">
             <div class="d-flex align-items-center gap-3 mb-4">
                 {% if application.student.profile_image %}
                     <img src="{{ application.student.profile_image.url }}" alt="{{ application.student.full_name }}" class="avatar-lg">
@@ -32,19 +33,19 @@
                 </div>
             </div>
 
-            <div class="row g-3 mb-3">
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>University:</strong><br>{{ application.student.university|default:"—" }}</div></div>
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Degree:</strong><br>{{ application.student.degree|default:"—" }}</div></div>
-                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Semester/Year:</strong><br>{{ application.student.semester_or_year|default:"—" }}</div></div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>University:</strong><br>{{ application.student.university|default:"—" }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Degree:</strong><br>{{ application.student.degree|default:"—" }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Semester/Year:</strong><br>{{ application.student.semester_or_year|default:"—" }}</div></div>
             </div>
 
-            <h6 class="fw-bold mt-3">Skills</h6>
-            <p>{{ application.student.skills|default:"Not specified" }}</p>
+            <h6 class="fw-bold">Skills</h6>
+            <p><span class="badge badge-skill px-3 py-2">{{ application.student.skills|default:"Not specified" }}</span></p>
 
-            <h6 class="fw-bold mt-3">Bio</h6>
+            <h6 class="fw-bold mt-4">Bio</h6>
             <p>{{ application.student.bio|default:"No bio provided."|linebreaksbr }}</p>
 
-            <h6 class="fw-bold mt-3">Cover Note</h6>
+            <h6 class="fw-bold mt-4">Cover Note</h6>
             <p class="mb-4">{{ application.cover_note|default:"No cover note provided."|linebreaksbr }}</p>
 
             <div>
@@ -60,14 +61,12 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="card card-icareer p-4">
+        <div class="card-icareer p-4 sticky-top" style="top: 80px;">
             <h5 class="fw-bold mb-3">Update Application Status</h5>
-            <p class="small text-muted mb-3">
-                Current Status:
-                <span class="badge {% if application.status == 'Selected' %}bg-success{% elif application.status == 'Shortlisted' %}bg-primary{% elif application.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
-                    {{ application.status }}
-                </span>
-            </p>
+            <div class="mb-3">
+                <span class="small text-muted d-block mb-1">Current Status</span>
+                {% include "includes/status_badge.html" with status=application.status %}
+            </div>
 
             <form method="post" action="{% url 'company:update_status' application.pk %}"
                   data-confirm="Update application status for {{ application.student.full_name }}? The student will be notified."
@@ -76,7 +75,7 @@
                   data-confirm-icon="question">
                 {% csrf_token %}
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">New Status</label>
+                    <label class="form-label small fw-semibold">New Status</label>
                     {{ status_form.status }}
                 </div>
                 <button type="submit" class="btn btn-icareer w-100">Update &amp; Notify Student</button>

@@ -1,37 +1,38 @@
-{% extends "base.html" %}
+{% extends "dashboard_base.html" %}
 
 {% block title %}{{ vacancy.title }} – iCareer{% endblock %}
+{% block topbar_title %}Vacancy Details{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <a href="{% url 'company:vacancy_list' %}" class="btn btn-sm btn-outline-secondary">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+    <a href="{% url 'company:vacancy_list' %}" class="btn btn-light btn-sm border">
         <i class="bi bi-arrow-left me-1"></i> Back to Vacancies
     </a>
     <div class="d-flex gap-2">
-        <a href="{% url 'company:candidate_list' %}?vacancy={{ vacancy.pk }}" class="btn btn-sm btn-outline-primary">
+        <a href="{% url 'company:candidate_list' %}?vacancy={{ vacancy.pk }}" class="btn btn-sm btn-outline-icareer">
             View Applicants ({{ applicant_count }})
         </a>
         <a href="{% url 'company:vacancy_edit' vacancy.pk %}" class="btn btn-sm btn-icareer">Edit Vacancy</a>
     </div>
 </div>
 
-<div class="card card-icareer p-4">
-    <div class="d-flex justify-content-between align-items-start mb-3">
+<div class="card-icareer p-4 p-md-5">
+    <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
             <h2 class="fw-bold mb-1">{{ vacancy.title }}</h2>
             <div class="text-muted small">Posted on {{ vacancy.created_at|date:"M d, Y" }}</div>
         </div>
         {% if vacancy.is_active %}
-            <span class="badge bg-success-subtle text-success px-3 py-2">Active</span>
+            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">Active</span>
         {% else %}
-            <span class="badge bg-secondary-subtle text-secondary px-3 py-2">Inactive</span>
+            <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3 py-2">Inactive</span>
         {% endif %}
     </div>
 
     <div class="row g-3 mb-4">
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Duration:</strong> {{ vacancy.duration }}</div></div>
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Positions:</strong> {{ vacancy.positions }}</div></div>
-        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Deadline:</strong> {{ vacancy.deadline }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Duration:</strong> {{ vacancy.duration }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Positions:</strong> {{ vacancy.positions }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded-3"><strong>Deadline:</strong> {{ vacancy.deadline }}</div></div>
     </div>
 
     <h5 class="fw-bold">Description</h5>
