@@ -1,8 +1,8 @@
-<nav class="navbar navbar-expand-lg sticky-top {% if request.resolver_match.url_name == 'landing' %}navbar-landing navbar-dark{% else %}navbar-saas navbar-light{% endif %}"{% if request.resolver_match.url_name == 'landing' %} style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);"{% endif %}>
+<nav class="navbar navbar-expand-lg sticky-top navbar-landing navbar-dark" style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'landing' %}">
             <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
-            <span class="font-heading {% if request.resolver_match.url_name == 'landing' %}text-white{% else %}text-dark{% endif %}">iCareer</span>
+            <span class="font-heading text-white">iCareer</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -24,7 +24,7 @@
                 {% else %}
                     <!-- Login Dropdown -->
                     <div class="dropdown">
-                        <button class="btn btn-sm dropdown-toggle fw-semibold {% if request.resolver_match.url_name == 'landing' %}btn-outline-light{% else %}btn-light border{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-sm dropdown-toggle fw-semibold btn-outline-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-box-arrow-in-right me-1"></i>Login
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 py-2 mt-2">
