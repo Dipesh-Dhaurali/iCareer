@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile – iCareer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card card-icareer p-4">
+            <h3 class="fw-bold mb-1">Edit Student Profile</h3>
+            <p class="text-muted small mb-3">CV must be a PDF file up to 5 MB.</p>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-icareer">Save Profile</button>
+                    <a href="{% url 'student:profile' %}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

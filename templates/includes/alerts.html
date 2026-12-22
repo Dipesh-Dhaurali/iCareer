@@ -1,0 +1,14 @@
+{% if messages %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        {% for message in messages %}
+            Swal.fire({
+                icon: "{% if 'error' in message.tags %}error{% elif 'warning' in message.tags %}warning{% elif 'success' in message.tags %}success{% else %}info{% endif %}",
+                title: "{% if 'error' in message.tags %}Oops!{% elif 'warning' in message.tags %}Notice{% elif 'success' in message.tags %}Success{% else %}Info{% endif %}",
+                text: "{{ message|escapejs }}",
+                confirmButtonColor: "#2563eb"
+            });
+        {% endfor %}
+    });
+</script>
+{% endif %}

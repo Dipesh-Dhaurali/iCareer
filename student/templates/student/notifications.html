@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Notifications – iCareer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Notifications</h2>
+        <p class="text-muted mb-0">Updates when companies review or change your application status</p>
+    </div>
+    {% if notifications %}
+        <form method="post" action="{% url 'student:mark_all_read' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-icareer btn-sm">Mark All as Read</button>
+        </form>
+    {% endif %}
+</div>
+
+<div class="card card-icareer p-3">
+    {% if notifications %}
+        <div class="list-group list-group-flush">
+            {% for n in notifications %}
+                <div class="list-group-item d-flex justify-content-between align-items-center {% if not n.is_read %}bg-primary-subtle bg-opacity-25 rounded mb-1{% endif %}">
+                    <div>
+                        <div class="{% if not n.is_read %}fw-bold{% endif %}">{{ n.message }}</div>
+                        <div class="small text-muted">{{ n.created_at|date:"M d, Y H:i" }}</div>
+                    </div>
+                    {% if not n.is_read %}
+                        <form method="post" action="{% url 'student:mark_notification_read' n.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Mark Read</button>
+                        </form>
+                    {% else %}
+                        <span class="badge bg-light text-muted">Read</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-center text-muted py-4 mb-0">No notifications yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

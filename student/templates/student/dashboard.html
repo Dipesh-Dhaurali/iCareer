@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard – iCareer{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0">Welcome, {{ student.full_name }}</h2>
+        <p class="text-muted mb-0">Track your applications, notifications, and new internship openings</p>
+    </div>
+    <a href="{% url 'student:internship_list' %}" class="btn btn-icareer">
+        <i class="bi bi-search me-1"></i> Browse Internships
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card p-3">
+            <div class="small text-muted">Total Applied</div>
+            <div class="fs-3 fw-bold text-primary">{{ total_applications }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card purple p-3">
+            <div class="small text-muted">Pending</div>
+            <div class="fs-3 fw-bold text-warning">{{ pending_count }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card p-3">
+            <div class="small text-muted">Shortlisted</div>
+            <div class="fs-3 fw-bold text-primary">{{ shortlisted_count }}</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="stat-card purple p-3">
+            <div class="small text-muted">Selected</div>
+            <div class="fs-3 fw-bold text-success">{{ selected_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card card-icareer p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">
+                    Notifications
+                    {% if unread_count %}
+                        <span class="badge bg-danger rounded-pill ms-1">{{ unread_count }}</span>
+                    {% endif %}
+                </h5>
+                <a href="{% url 'student:notifications' %}" class="small">View All</a>
+            </div>
+            {% if unread_notifications %}
+                <div class="list-group list-group-flush">
+                    {% for n in unread_notifications %}
+                        <div class="list-group-item px-0">
+                            <div class="small fw-semibold">{{ n.message }}</div>
+                            <div class="small text-muted">{{ n.created_at|timesince }} ago</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No unread notifications.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card card-icareer p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Recently Posted Internships</h5>
+                <a href="{% url 'student:internship_list' %}" class="small">Browse All</a>
+            </div>
+            {% if recent_internships %}
+                <div class="list-group list-group-flush">
+                    {% for item in recent_internships %}
+                        <a href="{% url 'student:internship_detail' item.pk %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <div class="fw-semibold">{{ item.title }}</div>
+                                <div class="small text-muted">{{ item.company.company_name }} &middot; {{ item.duration }}</div>
+                            </div>
+                            <span class="small text-primary fw-semibold">View <i class="bi bi-chevron-right"></i></span>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted mb-0">No active internships available right now.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

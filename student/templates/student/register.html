@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration – iCareer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-md-6">
+        <div class="card card-icareer p-4">
+            <div class="text-center mb-4">
+                <span class="badge bg-primary-subtle text-primary mb-2">Student Portal</span>
+                <h3 class="fw-bold mb-1">Create Student Account</h3>
+                <p class="text-muted small">Build your profile, upload your CV, and apply for internships</p>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-icareer w-100 py-2">Register Student</button>
+            </form>
+            <div class="text-center mt-3 small">
+                Already have an account? <a href="{% url 'student:login' %}">Student Login</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

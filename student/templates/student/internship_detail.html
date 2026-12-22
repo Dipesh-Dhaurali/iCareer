@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ internship.title }} – iCareer{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="{% url 'student:internship_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Internships
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card card-icareer p-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                {% if internship.company.logo %}
+                    <img src="{{ internship.company.logo.url }}" alt="{{ internship.company.company_name }}" class="logo-md">
+                {% else %}
+                    <div class="logo-md d-flex align-items-center justify-content-center bg-light text-primary fw-bold fs-3">
+                        {{ internship.company.company_name|first|upper }}
+                    </div>
+                {% endif %}
+                <div>
+                    <h2 class="fw-bold mb-1">{{ internship.title }}</h2>
+                    <div class="text-muted">{{ internship.company.company_name }}</div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Duration:</strong> {{ internship.duration }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Positions:</strong> {{ internship.positions }}</div></div>
+                <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Deadline:</strong> {{ internship.deadline }}</div></div>
+            </div>
+
+            <h5 class="fw-bold">Description</h5>
+            <p>{{ internship.description|linebreaksbr }}</p>
+
+            <h5 class="fw-bold mt-4">Requirements</h5>
+            <p>{{ internship.requirements|linebreaksbr }}</p>
+
+            <h5 class="fw-bold mt-4">Required Skills</h5>
+            <p class="mb-4"><span class="badge badge-skill px-3 py-2">{{ internship.required_skills }}</span></p>
+
+            <hr>
+            <h5 class="fw-bold">About {{ internship.company.company_name }}</h5>
+            <p class="text-muted mb-1">{{ internship.company.description|default:"No company description provided." }}</p>
+            <div class="small text-muted">
+                <i class="bi bi-envelope me-1"></i>{{ internship.company.email }} &nbsp;|&nbsp;
+                <i class="bi bi-telephone me-1"></i>{{ internship.company.phone }}
+                {% if internship.company.address %}&nbsp;|&nbsp; <i class="bi bi-geo-alt me-1"></i>{{ internship.company.address }}{% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card card-icareer p-4">
+            <h5 class="fw-bold mb-3">Application</h5>
+            {% if existing_application %}
+                <div class="alert alert-info mb-3">
+                    <div>Applied on <strong>{{ existing_application.applied_at|date:"M d, Y" }}</strong></div>
+                    <div class="mt-1">Status: <strong>{{ existing_application.status }}</strong></div>
+                    {% if existing_application.cover_note %}
+                        <hr class="my-2">
+                        <div class="small"><strong>Your Cover Note:</strong><br>{{ existing_application.cover_note|linebreaksbr }}</div>
+                    {% endif %}
+                </div>
+                {% if not internship.is_active %}
+                    <div class="alert alert-secondary small mb-3">
+                        This vacancy has been deactivated by the company.
+                    </div>
+                {% endif %}
+                <a href="{% url 'student:applications' %}" class="btn btn-outline-icareer w-100">View Application History</a>
+            {% elif not internship.is_active %}
+                <div class="alert alert-secondary mb-0">
+                    This vacancy is currently inactive.
+                </div>
+            {% elif is_expired %}
+                <div class="alert alert-warning mb-0">
+                    The application deadline for this internship has passed.
+                </div>
+            {% else %}
+                {% if not request.user.student_profile.cv %}
+                    <div class="alert alert-warning small">
+                        Tip: You haven't uploaded a CV yet. <a href="{% url 'student:profile_edit' %}">Upload your PDF CV</a> so companies can review it.
+                    </div>
+                {% endif %}
+                <form method="post" action="{% url 'student:apply' internship.pk %}"
+                      data-confirm="Submit your application for '{{ internship.title }}' at {{ internship.company.company_name }}?"
+                      data-confirm-title="Confirm Application"
+                      data-confirm-btn="Yes, apply"
+                      data-confirm-icon="question">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Cover Note</label>
+                        {{ form.cover_note }}
+                    </div>
+                    <button type="submit" class="btn btn-icareer w-100">Apply Now</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

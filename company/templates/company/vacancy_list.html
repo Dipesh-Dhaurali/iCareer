@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Vacancies – iCareer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Internship Vacancies</h2>
+        <p class="text-muted mb-0">Create, edit, activate/deactivate, or remove your vacancies</p>
+    </div>
+    <a href="{% url 'company:vacancy_create' %}" class="btn btn-icareer">
+        <i class="bi bi-plus-circle me-1"></i> Post Vacancy
+    </a>
+</div>
+
+<div class="card card-icareer p-3">
+    {% if vacancies %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Duration</th>
+                        <th>Positions</th>
+                        <th>Applicants</th>
+                        <th>Deadline</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for v in vacancies %}
+                        <tr>
+                            <td class="fw-semibold">
+                                <a href="{% url 'company:vacancy_detail' v.pk %}" class="text-decoration-none">{{ v.title }}</a>
+                            </td>
+                            <td>{{ v.duration }}</td>
+                            <td>{{ v.positions }}</td>
+                            <td>
+                                <a href="{% url 'company:candidate_list' %}?vacancy={{ v.pk }}" class="badge bg-primary-subtle text-primary text-decoration-none">
+                                    {{ v.app_count }} applicant{{ v.app_count|pluralize }}
+                                </a>
+                            </td>
+                            <td>{{ v.deadline }}</td>
+                            <td>
+                                {% if v.is_active %}
+                                    <span class="badge bg-success-subtle text-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-secondary-subtle text-secondary">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="d-inline-flex gap-1">
+                                    <a href="{% url 'company:vacancy_edit' v.pk %}" class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form method="post" action="{% url 'company:vacancy_toggle' v.pk %}"
+                                          data-confirm="Change active status for {{ v.title }}?"
+                                          data-confirm-title="Toggle Vacancy Status"
+                                          data-confirm-btn="Yes, update"
+                                          data-confirm-icon="question">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-warning" title="Toggle Active">
+                                            <i class="bi bi-power"></i>
+                                        </button>
+                                    </form>
+                                    <form method="post" action="{% url 'company:vacancy_delete' v.pk %}"
+                                          data-confirm="Are you sure you want to delete '{{ v.title }}'? All related applications will also be removed."
+                                          data-confirm-title="Delete Vacancy"
+                                          data-confirm-btn="Yes, delete">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="text-center py-4 text-muted">
+            You haven't posted any internship vacancies yet.
+            <div class="mt-2">
+                <a href="{% url 'company:vacancy_create' %}" class="btn btn-icareer btn-sm">Post Your First Vacancy</a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

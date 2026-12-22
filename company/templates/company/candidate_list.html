@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Candidates – iCareer{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="fw-bold mb-0">Candidate Applications</h2>
+    <p class="text-muted mb-0">Filter applicants by vacancy or application status</p>
+</div>
+
+<form method="get" class="card card-icareer p-3 mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label small fw-semibold">Filter by Vacancy</label>
+            <select name="vacancy" class="form-select">
+                <option value="">All Vacancies</option>
+                {% for v in vacancies %}
+                    <option value="{{ v.pk }}" {% if selected_vacancy == v.pk|stringformat:"s" %}selected{% endif %}>{{ v.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold">Filter by Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Statuses</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-icareer flex-grow-1">Apply Filter</button>
+            <a href="{% url 'company:candidate_list' %}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="card card-icareer p-3">
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Vacancy</th>
+                        <th>University / Degree</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for app in applications %}
+                        <tr>
+                            <td class="fw-semibold">{{ app.student.full_name }}</td>
+                            <td>{{ app.internship.title }}</td>
+                            <td class="small text-muted">
+                                {{ app.student.university|default:"—" }}
+                                {% if app.student.degree %}({{ app.student.degree }}){% endif %}
+                            </td>
+                            <td class="small text-muted">{{ app.applied_at|date:"M d, Y" }}</td>
+                            <td>
+                                <span class="badge {% if app.status == 'Selected' %}bg-success{% elif app.status == 'Shortlisted' %}bg-primary{% elif app.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                                    {{ app.status }}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'company:candidate_detail' app.pk %}" class="btn btn-sm btn-outline-icareer">Review</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-center text-muted py-4 mb-0">No matching candidate applications found.</p>
+    {% endif %}
+</div>
+{% endblock %}

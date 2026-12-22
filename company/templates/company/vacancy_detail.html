@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ vacancy.title }} – iCareer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a href="{% url 'company:vacancy_list' %}" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Vacancies
+    </a>
+    <div class="d-flex gap-2">
+        <a href="{% url 'company:candidate_list' %}?vacancy={{ vacancy.pk }}" class="btn btn-sm btn-outline-primary">
+            View Applicants ({{ applicant_count }})
+        </a>
+        <a href="{% url 'company:vacancy_edit' vacancy.pk %}" class="btn btn-sm btn-icareer">Edit Vacancy</a>
+    </div>
+</div>
+
+<div class="card card-icareer p-4">
+    <div class="d-flex justify-content-between align-items-start mb-3">
+        <div>
+            <h2 class="fw-bold mb-1">{{ vacancy.title }}</h2>
+            <div class="text-muted small">Posted on {{ vacancy.created_at|date:"M d, Y" }}</div>
+        </div>
+        {% if vacancy.is_active %}
+            <span class="badge bg-success-subtle text-success px-3 py-2">Active</span>
+        {% else %}
+            <span class="badge bg-secondary-subtle text-secondary px-3 py-2">Inactive</span>
+        {% endif %}
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Duration:</strong> {{ vacancy.duration }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Positions:</strong> {{ vacancy.positions }}</div></div>
+        <div class="col-md-4"><div class="p-3 bg-light rounded"><strong>Deadline:</strong> {{ vacancy.deadline }}</div></div>
+    </div>
+
+    <h5 class="fw-bold">Description</h5>
+    <p>{{ vacancy.description|linebreaksbr }}</p>
+
+    <h5 class="fw-bold mt-4">Requirements</h5>
+    <p>{{ vacancy.requirements|linebreaksbr }}</p>
+
+    <h5 class="fw-bold mt-4">Required Skills</h5>
+    <p class="mb-0"><span class="badge badge-skill px-3 py-2">{{ vacancy.required_skills }}</span></p>
+</div>
+{% endblock %}

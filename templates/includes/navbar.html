@@ -1,0 +1,79 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-icareer sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'landing' %}">
+            <i class="bi bi-briefcase-fill"></i>
+            <span>iCareer</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                {% if user.is_authenticated and user.student_profile %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active fw-semibold{% endif %}" href="{% url 'student:dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'internship' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'student:internship_list' %}">Internships</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'applications' %}active fw-semibold{% endif %}" href="{% url 'student:applications' %}">My Applications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'notification' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'student:notifications' %}">
+                            Notifications
+                            {% if user.student_profile.unread_notifications_count %}
+                                <span class="badge bg-danger rounded-pill ms-1">{{ user.student_profile.unread_notifications_count }}</span>
+                            {% endif %}
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'profile' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'student:profile' %}">Profile</a>
+                    </li>
+                {% elif user.is_authenticated and user.company_profile %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active fw-semibold{% endif %}" href="{% url 'company:dashboard' %}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'vacancy' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'company:vacancy_list' %}">Vacancies</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'candidate' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'company:candidate_list' %}">Candidates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'profile' in request.resolver_match.url_name %}active fw-semibold{% endif %}" href="{% url 'company:profile' %}">Company Profile</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'landing' %}#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'landing' %}#opportunities">Opportunities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'landing' %}#contact">Contact</a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <span class="text-white-50 small me-2 d-none d-md-inline">
+                        <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+                    </span>
+                    {% if user.is_superuser and not user.student_profile and not user.company_profile %}
+                        <a href="/admin/" class="btn btn-light btn-sm">Admin Panel</a>
+                    {% endif %}
+                    <form method="post" action="{% url 'logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'student:login' %}" class="btn btn-outline-light btn-sm">Student Login</a>
+                    <a href="{% url 'company:login' %}" class="btn btn-light btn-sm text-primary fw-semibold">Company Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
