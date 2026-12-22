@@ -46,6 +46,26 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     padding: 0.75rem 0;
 }
 
+.navbar-landing {
+    background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 0.75rem 0;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+}
+
+.navbar-landing .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar-landing .nav-link:hover {
+    color: #ffffff;
+}
+
+.navbar-landing .brand-mark {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
 .brand-mark {
     width: 36px;
     height: 36px;

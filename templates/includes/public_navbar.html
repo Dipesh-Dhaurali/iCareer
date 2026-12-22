@@ -1,10 +1,10 @@
-<nav class="navbar navbar-expand-lg navbar-saas sticky-top">
+<nav class="navbar navbar-expand-lg sticky-top {% if request.resolver_match.url_name == 'landing' %}navbar-landing navbar-dark{% else %}navbar-saas navbar-light{% endif %}"{% if request.resolver_match.url_name == 'landing' %} style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 55%, #4c1d95 100%);"{% endif %}>
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="{% url 'landing' %}">
             <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
-            <span class="font-heading text-dark">iCareer</span>
+            <span class="font-heading {% if request.resolver_match.url_name == 'landing' %}text-white{% else %}text-dark{% endif %}">iCareer</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#publicNav" aria-controls="publicNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -22,10 +22,47 @@
                 {% elif user.is_authenticated and user.company_profile %}
                     <a href="{% url 'company:dashboard' %}" class="btn btn-icareer btn-sm">Company Dashboard</a>
                 {% else %}
-                    <a href="{% url 'student:login' %}" class="btn btn-light btn-sm border fw-semibold">Student Login</a>
-                    <a href="{% url 'company:login' %}" class="btn btn-light btn-sm border fw-semibold">Company Login</a>
-                    <a href="{% url 'student:register' %}" class="btn btn-outline-icareer btn-sm">Register as Student</a>
-                    <a href="{% url 'company:register' %}" class="btn btn-icareer btn-sm">Register as Company</a>
+                    <!-- Login Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-sm dropdown-toggle fw-semibold {% if request.resolver_match.url_name == 'landing' %}btn-outline-light{% else %}btn-light border{% endif %}" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 py-2 mt-2">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'student:login' %}">
+                                    <i class="bi bi-mortarboard text-primary"></i>
+                                    <span>Student Login</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'company:login' %}">
+                                    <i class="bi bi-building text-primary"></i>
+                                    <span>Company Login</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Register Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-icareer btn-sm dropdown-toggle fw-semibold" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-person-plus me-1"></i>Register
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3 py-2 mt-2">
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'student:register' %}">
+                                    <i class="bi bi-mortarboard" style="color: var(--brand-purple);"></i>
+                                    <span>Register as Student</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{% url 'company:register' %}">
+                                    <i class="bi bi-building" style="color: var(--brand-purple);"></i>
+                                    <span>Register as Company</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 {% endif %}
             </div>
         </div>
