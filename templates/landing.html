@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}iCareer – Enterprise Career &amp; Internship Management Platform{% endblock %}
 
@@ -23,31 +24,8 @@
                 </a>
             </div>
         </div>
-        <div class="col-lg-5">
-            <div class="card border-0 rounded-4 p-4 bg-white text-dark shadow-lg">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="fw-bold font-heading text-dark">Live Platform Snapshot</span>
-                    <span class="badge bg-success-subtle text-success">Operational</span>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-6">
-                        <div class="p-3 rounded-3 bg-light">
-                            <div class="small text-muted">Active Openings</div>
-                            <div class="fs-2 fw-bold text-primary tabular-nums">{{ total_internships }}</div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="p-3 rounded-3 bg-light">
-                            <div class="small text-muted">Partner Companies</div>
-                            <div class="fs-2 fw-bold tabular-nums" style="color: var(--brand-purple);">{{ total_companies }}</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="d-grid gap-2">
-                    <a href="{% url 'student:login' %}" class="btn btn-outline-icareer btn-sm">Student Portal Login</a>
-                    <a href="{% url 'company:login' %}" class="btn btn-icareer btn-sm">Company Recruiter Login</a>
-                </div>
-            </div>
+        <div class="col-lg-5 text-center">
+            <img src="{% static 'images/homepage.png' %}" alt="iCareer Internship Platform" class="img-fluid rounded-4 shadow-lg w-100" style="max-height: 360px; object-fit: cover;">
         </div>
     </div>
 </section>
