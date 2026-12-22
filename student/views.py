@@ -58,9 +58,14 @@ def student_login(request):
         return redirect("student:dashboard")
 
     if request.method == "POST":
-        username = request.POST.get("username", "").strip()
+        email = request.POST.get("email", "").strip()
         password = request.POST.get("password", "")
-        user = authenticate(request, username=username, password=password)
+        user_obj = User.objects.filter(email__iexact=email).first() if email else None
+        user = (
+            authenticate(request, username=user_obj.username, password=password)
+            if user_obj
+            else None
+        )
         if user is not None:
             if hasattr(user, "student_profile"):
                 login(request, user)
@@ -70,7 +75,7 @@ def student_login(request):
                 request, "This account is not a Student account. Please use Company Login."
             )
         else:
-            messages.error(request, "Invalid username or password.")
+            messages.error(request, "Invalid email or password.")
 
     return render(request, "student/login.html")
 

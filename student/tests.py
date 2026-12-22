@@ -68,13 +68,13 @@ class StudentFlowTests(TestCase):
 
         resp = self.client.post(
             reverse("company:login"),
-            {"username": "alice", "password": "StrongPassword123!"},
+            {"email": "alice@example.com", "password": "StrongPassword123!"},
         )
         self.assertEqual(resp.status_code, 200)  # stays on company login with error
 
         resp = self.client.post(
             reverse("student:login"),
-            {"username": "alice", "password": "StrongPassword123!"},
+            {"email": "alice@example.com", "password": "StrongPassword123!"},
         )
         self.assertRedirects(resp, reverse("student:dashboard"))
 
