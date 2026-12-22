@@ -1,0 +1,25 @@
+# ==========================================
+# iCareer - System & Python Dependencies
+# ==========================================
+#
+# 1. System Prerequisites:
+#    - Python 3.11+ (tested with Python 3.14.3)
+#      Download: https://www.python.org/downloads/
+#      (Check "Add Python to PATH" during Windows installation)
+#    - pip (included with Python; verify with: python -m pip --version)
+#
+# 2. Install All Project Packages Globally:
+#    python -m pip install -r dependency.txt
+#
+# 3. Database & Run Server (without .venv):
+#    python manage.py migrate
+#    python manage.py runserver
+#
+# ==========================================
+# Frozen Python Packages
+# ==========================================
+asgiref==3.14.0
+Django==6.0.11
+pillow==13.0.0
+sqlparse==0.6.1
+tzdata==2026.6
