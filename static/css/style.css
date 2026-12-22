@@ -322,7 +322,36 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 
 .footer-icareer {
-    background-color: #ffffff;
-    border-top: 1px solid var(--border-color);
-    color: var(--text-muted);
+    background-color: #1a1d24;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+}
+
+.footer-link {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+}
+
+.footer-social {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.footer-social:hover {
+    background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple));
+    color: #ffffff;
+    transform: translateY(-2px);
 }

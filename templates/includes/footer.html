@@ -1,11 +1,90 @@
-<footer class="footer-icareer py-4 mt-5">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
-        <div>
-            <strong class="text-primary">iCareer</strong> &mdash; Connecting Students &amp; Companies for Meaningful Internships.
+<footer class="footer-icareer mt-5 pt-5 pb-4" style="background-color: #1a1d24; color: #cbd5e1;">
+    <div class="container">
+        <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+            <!-- Brand & Social Media -->
+            <div class="col-lg-4 col-md-6">
+                <a href="{% url 'landing' %}" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+                    <span class="brand-mark"><i class="bi bi-briefcase-fill"></i></span>
+                    <span class="fs-5 fw-bold font-heading text-white">iCareer</span>
+                </a>
+                <p class="small mb-3" style="color: #94a3b8; line-height: 1.65;">
+                    A modern Student Internship &amp; Career Management Platform connecting ambitious students with verified companies through streamlined CV applications and real-time hiring updates.
+                </p>
+                <div class="d-flex gap-2">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Facebook" title="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="LinkedIn" title="LinkedIn">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                    <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram" title="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="X (Twitter)" title="X (Twitter)">
+                        <i class="bi bi-twitter-x"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="GitHub" title="GitHub">
+                        <i class="bi bi-github"></i>
+                    </a>
+                    <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="YouTube" title="YouTube">
+                        <i class="bi bi-youtube"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-white fw-bold mb-3">Platform</h6>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                    <li><a href="{% url 'landing' %}" class="footer-link">Home</a></li>
+                    <li><a href="{% url 'landing' %}#about" class="footer-link">About iCareer</a></li>
+                    <li><a href="{% url 'landing' %}#features" class="footer-link">Features</a></li>
+                    <li><a href="{% url 'landing' %}#opportunities" class="footer-link">Opportunities</a></li>
+                </ul>
+            </div>
+
+            <!-- Portals -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="text-white fw-bold mb-3">Portals</h6>
+                <ul class="list-unstyled small d-grid gap-2 mb-0">
+                    <li><a href="{% url 'student:login' %}" class="footer-link">Student Login</a></li>
+                    <li><a href="{% url 'student:register' %}" class="footer-link">Student Register</a></li>
+                    <li><a href="{% url 'company:login' %}" class="footer-link">Company Login</a></li>
+                    <li><a href="{% url 'company:register' %}" class="footer-link">Company Register</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Details -->
+            <div class="col-lg-4 col-md-6">
+                <h6 class="text-white fw-bold mb-3">Contact &amp; Address</h6>
+                <ul class="list-unstyled small d-grid gap-2 mb-0" style="color: #94a3b8;">
+                    <li class="d-flex align-items-start gap-2">
+                        <i class="bi bi-geo-alt-fill text-primary mt-1"></i>
+                        <span>University Career &amp; Placement Center,<br>420 Innovation Drive, Tech Park</span>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                        <i class="bi bi-envelope-fill text-primary"></i>
+                        <a href="mailto:support@icareer.local" class="footer-link">support@icareer.local</a>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                        <i class="bi bi-telephone-fill text-primary"></i>
+                        <a href="tel:+15552345678" class="footer-link">+1 (555) 234-5678</a>
+                    </li>
+                    <li class="d-flex align-items-center gap-2">
+                        <i class="bi bi-clock-fill text-primary"></i>
+                        <span>Mon – Fri: 9:00 AM – 5:30 PM</span>
+                    </li>
+                </ul>
+            </div>
         </div>
-        <div>
-            <i class="bi bi-envelope me-1"></i>support@icareer.local &nbsp;|&nbsp;
-            <i class="bi bi-telephone me-1"></i>+1 (555) 234-5678
+
+        <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small" style="color: #94a3b8;">
+            <div>&copy; {% now "Y" %} <strong class="text-white">iCareer</strong>. All rights reserved.</div>
+            <div class="d-flex gap-3">
+                <a href="{% url 'landing' %}#about" class="footer-link">Privacy Policy</a>
+                <a href="{% url 'landing' %}#features" class="footer-link">Terms of Service</a>
+                <a href="mailto:support@icareer.local" class="footer-link">Help Center</a>
+            </div>
         </div>
     </div>
 </footer>
