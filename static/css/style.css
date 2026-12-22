@@ -242,8 +242,9 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 .app-sidebar {
     width: var(--sidebar-width);
-    background: #ffffff;
-    border-right: 1px solid var(--border-color);
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 60%, #1e1b4b 100%);
+    color: #e2e8f0;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     position: fixed;
@@ -252,6 +253,15 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     left: 0;
     z-index: 1040;
     transition: width 0.2s ease, transform 0.2s ease;
+}
+
+.app-sidebar .sidebar-header,
+.app-sidebar .sidebar-footer {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.app-sidebar .sidebar-footer {
+    background: rgba(255, 255, 255, 0.04);
 }
 
 .app-sidebar.collapsed {
@@ -267,24 +277,25 @@ h1, h2, h3, h4, h5, h6, .font-heading {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.65rem 0.9rem;
-    margin: 0.15rem 0.75rem;
+    padding: 0.68rem 0.9rem;
+    margin: 0.2rem 0.75rem;
     border-radius: 0.55rem;
-    color: var(--text-body);
+    color: #cbd5e1;
     font-weight: 500;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .app-sidebar .nav-link-saas:hover {
-    background-color: var(--surface-subtle);
-    color: var(--brand-blue);
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
 }
 
 .app-sidebar .nav-link-saas.active {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
-    color: var(--brand-blue);
+    background: linear-gradient(135deg, var(--brand-blue), var(--brand-purple));
+    color: #ffffff;
     font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
 }
 
 .app-main {
@@ -301,12 +312,26 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 }
 
 .app-topbar {
-    background: #ffffff;
-    border-bottom: 1px solid var(--border-color);
+    background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #6d28d9 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     padding: 0.75rem 1.5rem;
     position: sticky;
     top: 0;
     z-index: 1020;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+.app-topbar .topbar-btn {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    transition: background-color 0.15s ease;
+}
+
+.app-topbar .topbar-btn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
 }
 
 @media (max-width: 991.98px) {
