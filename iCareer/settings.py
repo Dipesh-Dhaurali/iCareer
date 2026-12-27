@@ -122,4 +122,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
+# Allow the CV previewer to embed our own (same-origin) CV files in an iframe,
+# while still preventing other sites from framing our pages.
+X_FRAME_OPTIONS = "SAMEORIGIN"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
