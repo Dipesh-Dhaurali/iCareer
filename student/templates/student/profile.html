@@ -57,13 +57,13 @@
                 <p class="small mb-0">{{ student.bio|default:"No bio added yet."|linebreaksbr }}</p>
             </div>
             <div>
-                <span class="small text-muted d-block mb-2">Resume / CV (PDF)</span>
+                <span class="small text-muted d-block mb-2">Resume / CV</span>
                 {% if student.cv %}
-                    <a href="{{ student.cv.url }}" target="_blank" class="btn btn-outline-icareer btn-sm">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> View Uploaded CV
+                    <a href="{% url 'student:cv_preview' %}" target="_blank" class="btn btn-outline-icareer btn-sm">
+                        <i class="bi bi-file-earmark-text me-1"></i> View / Download My CV
                     </a>
                 {% else %}
-                    <span class="badge bg-warning-subtle text-warning p-2">No CV uploaded yet (PDF, max 5 MB).</span>
+                    <span class="badge bg-warning-subtle text-warning p-2">No CV uploaded yet (PDF or image, max 5 MB).</span>
                 {% endif %}
             </div>
         </div>

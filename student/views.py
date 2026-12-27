@@ -1,3 +1,4 @@
+import os
 from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
@@ -5,10 +6,13 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Q
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from company.models import CompanyProfile, Internship
+from iCareer.utils import cv_content_type
 from .forms import ApplicationForm, StudentProfileForm, StudentRegisterForm
 from .models import Application, Notification, StudentProfile
 
@@ -149,6 +153,44 @@ def student_profile_edit(request):
         messages.error(request, "Please fix the errors in your profile form.")
 
     return render(request, "student/profile_edit.html", {"form": form, "student": student})
+
+
+@student_required
+def cv_preview(request):
+    """Shared CV previewer page for the logged-in student's own CV."""
+    student = request.user.student_profile
+    if not student.cv:
+        messages.warning(request, "You have not uploaded a CV yet.")
+        return redirect("student:profile")
+
+    content_type = cv_content_type(student.cv.name)
+    file_url = reverse("student:cv_file")
+    return render(
+        request,
+        "cv_preview.html",
+        {
+            "cv_owner": student.full_name,
+            "cv_is_image": content_type.startswith("image/"),
+            "cv_file_url": file_url,
+            "cv_download_url": file_url + "?download=1",
+            "cv_back_url": reverse("student:profile"),
+        },
+    )
+
+
+@student_required
+def cv_file(request):
+    """Serve the student's own CV inline (or as a download with ?download=1)."""
+    student = request.user.student_profile
+    if not student.cv:
+        raise Http404("No CV uploaded.")
+
+    return FileResponse(
+        student.cv.open("rb"),
+        content_type=cv_content_type(student.cv.name),
+        as_attachment=request.GET.get("download") == "1",
+        filename=os.path.basename(student.cv.name),
+    )
 
 
 @student_required

@@ -50,8 +50,8 @@
 
             <div>
                 {% if application.student.cv %}
-                    <a href="{% url 'company:download_cv' application.pk %}" target="_blank" class="btn btn-icareer">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> View / Download CV (PDF)
+                    <a href="{% url 'company:candidate_cv_preview' application.pk %}" target="_blank" class="btn btn-icareer">
+                        <i class="bi bi-file-earmark-text me-1"></i> View / Download CV
                     </a>
                 {% else %}
                     <span class="badge bg-secondary-subtle text-secondary p-2">No CV uploaded by candidate</span>

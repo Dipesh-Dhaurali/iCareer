@@ -24,21 +24,21 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 2. Client-side PDF CV check (backend remains authoritative)
+    // 2. Client-side CV format/size check (backend remains authoritative)
     const maxCvBytes = 5 * 1024 * 1024;
+    const allowedCvExts = ["pdf", "png", "jpg", "jpeg", "webp", "gif", "bmp"];
     document.querySelectorAll('input[type="file"][accept*=".pdf"]').forEach(function (input) {
         input.addEventListener("change", function () {
             const file = input.files && input.files[0];
             if (!file) return;
 
-            const isPdf = file.name.toLowerCase().endsWith(".pdf") &&
-                (!file.type || file.type === "application/pdf");
-            if (!isPdf) {
+            const ext = file.name.toLowerCase().split(".").pop();
+            if (!allowedCvExts.includes(ext)) {
                 input.value = "";
                 Swal.fire({
                     icon: "error",
                     title: "Invalid CV File",
-                    text: "Please select a valid PDF (.pdf) file.",
+                    text: "Please select a PDF or image file (PNG, JPG, JPEG, WEBP, GIF, BMP).",
                     confirmButtonColor: "#2563eb",
                 });
                 return;

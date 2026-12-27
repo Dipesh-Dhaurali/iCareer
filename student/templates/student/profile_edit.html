@@ -8,7 +8,7 @@
     <div class="col-lg-8">
         <div class="card-icareer p-4 p-md-5">
             <h3 class="fw-bold mb-1">Edit Student Profile</h3>
-            <p class="text-muted small mb-4">CV must be a PDF file up to 5 MB. Profile images up to 3 MB.</p>
+            <p class="text-muted small mb-4">CV can be a PDF or image file (PNG, JPG, etc.) up to 5 MB. Profile images up to 3 MB.</p>
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}

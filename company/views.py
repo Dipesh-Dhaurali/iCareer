@@ -1,3 +1,4 @@
+import os
 from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import authenticate, login
@@ -6,7 +7,9 @@ from django.core.paginator import Paginator
 from django.db.models import Count
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
+from iCareer.utils import cv_content_type
 from student.models import Application, Notification
 from .forms import (
     ApplicationStatusForm,
@@ -312,6 +315,34 @@ def update_application_status(request, pk):
 
 
 @company_required
+def candidate_cv_preview(request, pk):
+    """Shared CV previewer page for a candidate's CV (company view)."""
+    application = get_object_or_404(
+        Application.objects.select_related("student", "internship"),
+        pk=pk,
+        internship__company=request.user.company_profile,
+    )
+    cv_field = application.student.cv
+    if not cv_field:
+        messages.warning(request, "This candidate has not uploaded a CV.")
+        return redirect("company:candidate_detail", pk=application.pk)
+
+    content_type = cv_content_type(cv_field.name)
+    file_url = reverse("company:download_cv", args=[application.pk])
+    return render(
+        request,
+        "cv_preview.html",
+        {
+            "cv_owner": application.student.full_name,
+            "cv_is_image": content_type.startswith("image/"),
+            "cv_file_url": file_url,
+            "cv_download_url": file_url + "?download=1",
+            "cv_back_url": reverse("company:candidate_detail", args=[application.pk]),
+        },
+    )
+
+
+@company_required
 def download_candidate_cv(request, pk):
     application = get_object_or_404(
         Application.objects.select_related("student", "internship"),
@@ -324,7 +355,7 @@ def download_candidate_cv(request, pk):
 
     return FileResponse(
         cv_field.open("rb"),
-        content_type="application/pdf",
-        as_attachment=False,
-        filename=f"{application.student.full_name}_CV.pdf",
+        content_type=cv_content_type(cv_field.name),
+        as_attachment=request.GET.get("download") == "1",
+        filename=os.path.basename(cv_field.name),
     )

@@ -19,4 +19,5 @@ urlpatterns = [
     path("candidates/<int:pk>/", views.candidate_detail, name="candidate_detail"),
     path("candidates/<int:pk>/status/", views.update_application_status, name="update_status"),
     path("candidates/<int:pk>/cv/", views.download_candidate_cv, name="download_cv"),
+    path("candidates/<int:pk>/cv/preview/", views.candidate_cv_preview, name="candidate_cv_preview"),
 ]

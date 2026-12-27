@@ -1,0 +1,31 @@
+{% extends "dashboard_base.html" %}
+
+{% block title %}CV Preview – iCareer{% endblock %}
+{% block topbar_title %}CV Preview{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-1">CV Preview</h2>
+        <p class="text-muted mb-0">{{ cv_owner }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ cv_download_url }}" class="btn btn-icareer">
+            <i class="bi bi-download me-1"></i> Download CV
+        </a>
+        <a href="{{ cv_back_url }}" class="btn btn-light border">Back</a>
+    </div>
+</div>
+
+<div class="card-icareer p-2 p-md-3">
+    {% if cv_is_image %}
+        <div class="text-center">
+            <img src="{{ cv_file_url }}" alt="{{ cv_owner }} CV" class="img-fluid rounded-3">
+        </div>
+    {% else %}
+        <iframe src="{{ cv_file_url }}" title="{{ cv_owner }} CV"
+                style="width:100%; height: calc(100vh - 240px); min-height: 480px; border:0;"
+                class="rounded-3"></iframe>
+    {% endif %}
+</div>
+{% endblock %}

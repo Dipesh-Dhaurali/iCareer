@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 from .models import Application, StudentProfile
 
 MAX_CV_SIZE = 5 * 1024 * 1024  # 5 MB
+CV_ALLOWED_EXTENSIONS = {"pdf", "png", "jpg", "jpeg", "webp", "gif", "bmp"}
 
 
 class StudentRegisterForm(forms.Form):
@@ -92,7 +93,10 @@ class StudentProfileForm(forms.ModelForm):
             ),
             "bio": forms.Textarea(attrs={"class": "form-control", "rows": 3}),
             "cv": forms.ClearableFileInput(
-                attrs={"class": "form-control", "accept": ".pdf,application/pdf"}
+                attrs={
+                    "class": "form-control",
+                    "accept": ".pdf,.png,.jpg,.jpeg,.webp,.gif,.bmp,application/pdf,image/*",
+                }
             ),
         }
 
@@ -125,16 +129,20 @@ class StudentProfileForm(forms.ModelForm):
         cv = self.cleaned_data.get("cv")
         # Only validate newly uploaded files (existing FieldFile has no content_type)
         if cv and hasattr(cv, "content_type"):
-            if not cv.name.lower().endswith(".pdf"):
-                raise forms.ValidationError("CV must be a PDF file (.pdf).")
-            if cv.content_type != "application/pdf":
-                raise forms.ValidationError("Invalid file type. Only PDF files are allowed.")
+            ext = cv.name.lower().rsplit(".", 1)[-1] if "." in cv.name else ""
+            if ext not in CV_ALLOWED_EXTENSIONS:
+                raise forms.ValidationError(
+                    "CV must be a PDF or an image file (PNG, JPG, JPEG, WEBP, GIF, BMP)."
+                )
             if cv.size > MAX_CV_SIZE:
                 raise forms.ValidationError("CV file size must not exceed 5 MB.")
-            header = cv.read(4)
-            cv.seek(0)
-            if header != b"%PDF":
-                raise forms.ValidationError("Uploaded file is not a valid PDF document.")
+            if ext == "pdf":
+                header = cv.read(4)
+                cv.seek(0)
+                if header != b"%PDF":
+                    raise forms.ValidationError(
+                        "Uploaded file is not a valid PDF document."
+                    )
         return cv
 
 
