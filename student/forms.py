@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from .models import Application, StudentProfile
 
 MAX_CV_SIZE = 5 * 1024 * 1024  # 5 MB
@@ -46,7 +47,10 @@ class StudentRegisterForm(forms.Form):
         if password and confirm and password != confirm:
             self.add_error("confirm_password", "Passwords do not match.")
         if password:
-            validate_password(password)
+            try:
+                validate_password(password)
+            except ValidationError as exc:
+                self.add_error("password", exc)
         return cleaned
 
 
